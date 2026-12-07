@@ -1,4 +1,4 @@
-package cc.eamon.open.flow.core.context;
+package cc.eamon.open.flow.core.context.initializer;
 
 
 import cc.eamon.open.flow.config.flow.FlowConfig;
@@ -11,9 +11,7 @@ import cc.eamon.open.flow.model.ModelEngine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.PriorityQueue;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -23,9 +21,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * Date: 2020/6/28
  * Email: lucas@eamon.cc
  */
-public class Initializer {
+public class DefaultInitializer implements Initializer {
 
-    private static Logger logger = LoggerFactory.getLogger(Initializer.class);
+    private static Logger logger = LoggerFactory.getLogger(DefaultInitializer.class);
 
     /**
      * 流程Map
@@ -71,12 +69,14 @@ public class Initializer {
 
     private PriorityQueue<Pipeline> priorityQueue = new PriorityQueue<>();
 
+    @Override
     public void addPipeline(BasePipeline... basePipeline) {
         priorityQueue.addAll(Arrays.asList(basePipeline));
     }
 
+    @Override
     public void init() throws Exception {
-        addPipeline(new ConfigLoadPipeline(1, flowConfigs, configBasePackages));
+        addPipeline(new ConfigLoadPipeline(1, this, flowConfigs, configBasePackages));
         addPipeline(new CodeLoadPipeline(2, flowCodes, flowBasePackages));
         addPipeline(new ModelLoadPipeline(3, modelConfigFiles, ModelEngine.flowModelConfigs));
         addPipeline(new ModelAssemblyPipeline(4, ModelEngine.flowModelConfigs, ModelEngine.flowModels));
@@ -91,39 +91,60 @@ public class Initializer {
     }
 
 
+    @Override
     public FlowHolder getFlowHolder(String flowHolderId) {
         return flowHolders.get(flowHolderId);
     }
 
+    @Override
+    public FlowCode getFlowCode(String flowCodeId) {
+        return flowCodes.get(flowCodeId);
+    }
+
+    @Override
     public Map<String, FlowCode> getFlowCodes() {
         return flowCodes;
     }
 
-    public Map<FlowNodeConfig, FlowConfig> getFlowNodeConfigFlowConfigs() {
-        return flowNodeConfigFlowConfigs;
+    @Override
+    public Map<String, FlowConfig> getFlows() {
+        return flowConfigs;
     }
 
-    public void addFlowNodeConfigFlowConfig(Map<FlowNodeConfig, FlowConfig> extraFlowNodeConfigFlowConfigs) {
-        flowNodeConfigFlowConfigs.putAll(extraFlowNodeConfigFlowConfigs);
+    @Override
+    public FlowConfig getFlowConfigsByFlowNodeConfig(FlowNodeConfig config) {
+        return flowNodeConfigFlowConfigs.get(config);
+    }
+
+    @Override
+    public void recordFlowNodeConfigToFlowConfig(Map<FlowNodeConfig, FlowConfig> flowNodeConfigFlowConfigMap) {
+        flowNodeConfigFlowConfigs.putAll(flowNodeConfigFlowConfigMap);
+    }
+
+    @Override
+    public void addFlowConfig(String flowJsonObject) {
     }
 
 
-    public void addExtraFlowConfig(Map<String, FlowConfig> extraFlowConfigs) {
-        flowConfigs.putAll(extraFlowConfigs);
-        for (Map.Entry<String, FlowConfig> flowConfigEntry : extraFlowConfigs.entrySet()) {
-            FlowConfig flowConfig = flowConfigEntry.getValue();
-            for (FlowNodeConfig flowNodeConfig : flowConfig.getNodes()) {
-                flowNodeConfigFlowConfigs.put(flowNodeConfig, flowConfig);
-            }
-        }
-    }
-
-    public void addExtraFlowCode(Map<String, FlowCode> extraFlowCodes) {
-        flowCodes.putAll(extraFlowCodes);
-    }
-
-    public void addExtraFlowHolder(Map<String, FlowHolder> extraFlowHolders) {
-        flowHolders.putAll(extraFlowHolders);
-    }
+//    @Override
+//    public void addExtraFlowConfig(Map<String, FlowConfig> extraFlowConfigs) {
+//        flowConfigs.putAll(extraFlowConfigs);
+//        for (Map.Entry<String, FlowConfig> flowConfigEntry : extraFlowConfigs.entrySet()) {
+//            FlowConfig flowConfig = flowConfigEntry.getValue();
+//            for (FlowNodeConfig flowNodeConfig : flowConfig.getNodes()) {
+//                flowNodeConfigFlowConfigs.put(flowNodeConfig, flowConfig);
+//            }
+//        }
+//    }
+//
+//    @Override
+//    public void addExtraFlowCode(Map<String, FlowCode> extraFlowCodes) {
+//        flowCodes.putAll(extraFlowCodes);
+//    }
+//
+//    @Override
+//    public void addExtraFlowHolder(Map<String, FlowHolder> extraFlowHolders) {
+//        flowHolders.putAll(extraFlowHolders);
+//    }
 
 }

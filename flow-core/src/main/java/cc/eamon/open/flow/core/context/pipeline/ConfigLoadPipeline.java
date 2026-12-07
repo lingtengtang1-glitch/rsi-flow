@@ -2,7 +2,7 @@ package cc.eamon.open.flow.core.context.pipeline;
 
 import cc.eamon.open.flow.config.flow.FlowConfig;
 import cc.eamon.open.flow.config.flow.FlowNodeConfig;
-import cc.eamon.open.flow.core.context.InitializerEnums;
+import cc.eamon.open.flow.core.context.initializer.Initializer;
 import cc.eamon.open.flow.core.stereotype.support.enums.LoaderEnums;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,12 +20,15 @@ public class ConfigLoadPipeline extends BasePipeline {
 
     private static Logger logger = LoggerFactory.getLogger(ConfigLoadPipeline.class);
 
+    private Initializer initializer;
+
     private Map<String, FlowConfig> flowConfigs;
 
     private String[] configFiles;
 
-    public ConfigLoadPipeline(int level, Map<String, FlowConfig> flowConfigs, String... configFiles) {
+    public ConfigLoadPipeline(int level, Initializer initializer, Map<String, FlowConfig> flowConfigs, String... configFiles) {
         super(level);
+        this.initializer = initializer;
         this.flowConfigs = flowConfigs;
         this.configFiles = configFiles;
     }
@@ -44,7 +47,7 @@ public class ConfigLoadPipeline extends BasePipeline {
                     flowNodeConfigFlowConfigs.put(flowNodeConfig, config);
                 }
             }
-            InitializerEnums.DEFAULT.getInitializer().addFlowNodeConfigFlowConfig(flowNodeConfigFlowConfigs);
+            initializer.recordFlowNodeConfigToFlowConfig(flowNodeConfigFlowConfigs);
         }
     }
 }

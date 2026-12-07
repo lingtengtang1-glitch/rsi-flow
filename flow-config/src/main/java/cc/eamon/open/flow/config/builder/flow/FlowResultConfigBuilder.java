@@ -27,8 +27,8 @@ public class FlowResultConfigBuilder {
             builder.append("\"name\":").append("\"").append(config.getName()).append("\", ");
         if (!StringUtils.isEmpty(config.getType()))
             builder.append("\"type\":").append("\"").append(config.getType()).append("\", ");
-        if (!StringUtils.isEmpty(config.getScope()))
-            builder.append("\"scope\":").append("\"").append(config.getScope()).append("\", ");
+//        if (!StringUtils.isEmpty(config.getScope()))
+//            builder.append("\"scope\":").append("\"").append(config.getScope()).append("\", ");
         if (!StringUtils.isEmpty(config.getParse()))
             builder.append("\"parse\":").append("\"").append(config.getParse()).append("\", ");
         if (!StringUtils.isEmpty(config.getNotnull()))
@@ -51,7 +51,7 @@ public class FlowResultConfigBuilder {
                 .addTitle(config.getTitle())
                 .addName(config.getName())
                 .addType(config.getType())
-                .addScope(config.getScope())
+//                .addScope(config.getScope())
                 .addParse(config.getParse())
                 .addNotnull(config.getNotnull())
                 .addDefaultValue(config.getDefaultValue());

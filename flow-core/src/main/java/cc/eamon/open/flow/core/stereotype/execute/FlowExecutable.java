@@ -5,7 +5,7 @@ import cc.eamon.open.flow.config.flow.node.FlowParamConfig;
 import cc.eamon.open.flow.config.flow.node.FlowResultConfig;
 import cc.eamon.open.flow.core.FlowEngine;
 import cc.eamon.open.flow.core.context.FlowContextHolder;
-import cc.eamon.open.flow.core.context.InitializerEnums;
+import cc.eamon.open.flow.core.context.initializer.InitializerEnums;
 import cc.eamon.open.flow.core.error.FlowNestParamNotExistException;
 import cc.eamon.open.flow.core.error.FlowNotFoundException;
 import cc.eamon.open.flow.core.stereotype.execute.holder.FlowHolder;
@@ -40,21 +40,21 @@ public class FlowExecutable implements Executable {
     @Override
     public List<TypeEnums> getParamsTypes() {
         if (flowHolder == null)
-            this.flowHolder = InitializerEnums.DEFAULT.getInitializer().getFlowHolder(flowNodeConfig.getReference());
+            this.flowHolder = InitializerEnums.getFlowHolder(flowNodeConfig.getReference());
         if (flowHolder == null) throw new FlowNotFoundException(flowNodeConfig.getReference());
         return flowHolder.getParamsTypes();
     }
 
     public FlowExecutable(FlowNodeConfig flowNodeConfig) {
         this.flowNodeConfig = flowNodeConfig;
-        this.flowHolder = InitializerEnums.DEFAULT.getInitializer().getFlowHolder(flowNodeConfig.getReference());
+        this.flowHolder = InitializerEnums.getFlowHolder(flowNodeConfig.getReference());
     }
 
     @Override
     public void execute() throws Exception {
         String currentScope = flowNodeConfig.getReference();
         if (flowHolder == null) {
-            this.flowHolder = InitializerEnums.DEFAULT.getInitializer().getFlowHolder(currentScope);
+            this.flowHolder = InitializerEnums.getFlowHolder(currentScope);
             if (flowHolder == null) throw new FlowNotFoundException(currentScope);
         }
         FlowEngine.instance().setFlowScope(currentScope);

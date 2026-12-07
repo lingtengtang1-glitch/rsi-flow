@@ -1,6 +1,6 @@
 package cc.eamon.open.flow.spring;
 
-import cc.eamon.open.flow.core.context.InitializerEnums;
+import cc.eamon.open.flow.core.context.initializer.InitializerEnums;
 import cc.eamon.open.flow.core.utils.LogoUtil;
 import cc.eamon.open.flow.spring.context.pipeline.SpringComponentPipeline;
 import org.slf4j.Logger;

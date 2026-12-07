@@ -27,8 +27,8 @@ public class FlowParamConfigBuilder {
             builder.append("\"name\":").append("\"").append(config.getName()).append("\", ");
         if (!StringUtils.isEmpty(config.getType()))
             builder.append("\"type\":").append("\"").append(config.getType()).append("\", ");
-        if (!StringUtils.isEmpty(config.getScope()))
-            builder.append("\"scope\":").append("\"").append(config.getScope()).append("\", ");
+//        if (!StringUtils.isEmpty(config.getScope()))
+//            builder.append("\"scope\":").append("\"").append(config.getScope()).append("\", ");
         if (!StringUtils.isEmpty(config.getNotnull()))
             builder.append("\"notnull\":").append(config.getNotnull()).append(", ");
         if (!StringUtils.isEmpty(config.getDefaultValue()))
@@ -49,7 +49,7 @@ public class FlowParamConfigBuilder {
                 .addTitle(config.getTitle())
                 .addName(config.getName())
                 .addType(config.getType())
-                .addScope(config.getScope())
+//                .addScope(config.getScope())
                 .addNotnull(config.getNotnull())
                 .addDefaultValue(config.getDefaultValue());
     }

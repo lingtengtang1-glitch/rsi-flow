@@ -1,8 +1,9 @@
 package cc.eamon.open.flow.core;
 
 import cc.eamon.open.flow.config.constants.FlowConstants;
+import cc.eamon.open.flow.config.flow.FlowConfig;
 import cc.eamon.open.flow.core.context.FlowContextHolder;
-import cc.eamon.open.flow.core.context.InitializerEnums;
+import cc.eamon.open.flow.core.context.initializer.InitializerEnums;
 import cc.eamon.open.flow.core.error.FlowNotFoundException;
 import cc.eamon.open.flow.core.stereotype.execute.holder.FlowHolder;
 import cc.eamon.open.flow.core.stereotype.execute.holder.FlowResultHolder;
@@ -22,7 +23,7 @@ public class FlowEngine {
 
     static {
         try {
-            InitializerEnums.DEFAULT.getInitializer().init();
+            InitializerEnums.init();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -62,7 +63,7 @@ public class FlowEngine {
      */
     public FlowEngine run(String flowId) throws Exception {
         // 获取flow容器
-        FlowHolder flowHolder = InitializerEnums.DEFAULT.getInitializer().getFlowHolder(flowId);
+        FlowHolder flowHolder = InitializerEnums.getFlowHolder(flowId);
         // 检查容器是否存在
         if (flowHolder == null) throw new FlowNotFoundException(flowId);
         // 共享默认上下文
@@ -96,7 +97,7 @@ public class FlowEngine {
     public Map<String, Object> retrieveFlowResults(String flowId, Map<String, String> extraResults) throws Exception {
         Map<String, Object> results = new HashMap<>();
         // 获取flow容器
-        FlowHolder flowHolder = InitializerEnums.DEFAULT.getInitializer().getFlowHolder(flowId);
+        FlowHolder flowHolder = InitializerEnums.getFlowHolder(flowId);
         // 检查容器是否存在
         if (flowHolder == null) throw new FlowNotFoundException(flowId);
         // 共享默认上下文
@@ -219,4 +220,18 @@ public class FlowEngine {
     public void setFlowScope(String flowScope) {
         this.flowScope = flowScope;
     }
+
+    /**
+     * 手动添加流程
+     * @param flowJsonString
+     */
+    public void addFlow(String flowJsonString) {
+        InitializerEnums.MANUAL.getInitializer().addFlowConfig(flowJsonString);
+    }
+
+    public Map<String, FlowConfig> getFlows() {
+        return InitializerEnums.getFlows();
+    }
+
+
 }

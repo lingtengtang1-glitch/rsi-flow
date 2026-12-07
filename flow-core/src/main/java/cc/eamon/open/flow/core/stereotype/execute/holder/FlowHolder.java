@@ -21,6 +21,7 @@ import cc.eamon.open.flow.route.enums.RouteEnums;
 import cc.eamon.open.flow.route.stereotype.*;
 import cc.eamon.open.flow.route.strategy.sources.SourceRouteStrategyEnums;
 import cc.eamon.open.flow.route.strategy.targets.TargetRouteStrategyEnums;
+import com.alibaba.fastjson.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.util.StringUtils;
@@ -64,6 +65,15 @@ public class FlowHolder implements Executable {
      * @param flowConfig 流程配置
      */
     public FlowHolder(FlowConfig flowConfig) throws Exception {
+        init(flowConfig);
+    }
+
+    public FlowHolder(String flowString) throws Exception {
+        FlowConfig config = JSONObject.parseObject(flowString, FlowConfig.class);
+        init(config);
+    }
+
+    private void init(FlowConfig flowConfig) throws Exception {
         // 初始化流程配置
         this.flowConfig = flowConfig;
 
